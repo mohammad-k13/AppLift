@@ -1,7 +1,4 @@
-version: "3.9"
-
 services:
-      # Dev DB
       db_dev:
             image: postgres:15
             container_name: postgres_db_dev
@@ -14,7 +11,6 @@ services:
             volumes:
                   - postgres_data_dev:/var/lib/postgresql/data
 
-      # Dev backend
       backend_dev:
             build:
                   context: .
@@ -32,14 +28,13 @@ services:
             develop:
                   watch:
                         - action: sync
-                          path: ./src
-                          target: /src/server.ts
+                          path: ../src
+                          target: ../src/server.ts
                           ignore:
                                 - node_modules/
                         - action: rebuild
                           path: package.json
 
-      # Prod DB
       db_prod:
             image: postgres:15
             container_name: postgres_db_prod
@@ -52,18 +47,17 @@ services:
             volumes:
                   - postgres_data_prod:/var/lib/postgresql/data
 
-      # Prod backend
       backend_prod:
             build:
                   context: .
-                  dockerfile: Dockerfile
+                  dockerfile: Dockerfile.prod
             container_name: backend_prod
             depends_on:
                   - db_prod
             ports:
-                  - "4000:3000"
+                  - "8080:8080"
             env_file:
-                  - ./.env.prod
+                  - ./.env
 
 volumes:
       postgres_data_dev:

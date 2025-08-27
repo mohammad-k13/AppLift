@@ -5,7 +5,8 @@
             "build": "tsc -p tsconfig.json",
             "start": "node dist/index.js",
             "db:migrate": "tsx src/database/migrate.ts",
-            "db:open": "docker exec -it backend-db-1 psql -U app -d app"
+            "db:open": "docker exec -it backend-db-1 psql -U app -d app",
+            "docker:dev": "docker compose up db_dev backend_dev -w"
       },
       "dependencies": {
             "bcryptjs": "^3.0.2",
